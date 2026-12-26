@@ -101,10 +101,11 @@ class DeviceAgentService : Service() {
             else -> throw IllegalArgumentException("Unsupported Android action")
         }
 
-        @Suppress("DEPRECATION")
-        private fun vibrateLegacy(vibrator: Vibrator, duration: Long) {
-            vibrator.vibrate(duration)
-        }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun vibrateLegacy(vibrator: Vibrator, duration: Long) {
+        vibrator.vibrate(duration)
     }
 
     private fun createNotificationChannel() {
