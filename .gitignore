@@ -1,0 +1,13 @@
+.venv/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.env
+/data/
+/build/
+android/.gradle/
+android/local.properties
+android/**/build/
+dist/
+

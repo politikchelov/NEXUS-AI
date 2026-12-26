@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nexus-ai"
+version = "0.1.0"
+description = "Local-first, approval-gated AI operator for Windows and Android"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.30,<1",
+]
+
+[project.optional-dependencies]
+dev = ["httpx>=0.27,<1", "pytest>=8,<9"]
+
+[project.scripts]
+nexus = "nexus.main:run"
+nexus-agent = "nexus_agent:main"
+
+[tool.setuptools]
+package-dir = {"" = "backend/src"}
+py-modules = ["nexus_agent"]
+
+[tool.setuptools.packages.find]
+where = ["backend/src"]
+
+[tool.setuptools.data-files]
+"share/nexus-ai/web" = ["web/index.html", "web/styles.css", "web/app.js"]
+
+[tool.pytest.ini_options]
+pythonpath = ["backend/src", "agents/windows"]
+testpaths = ["backend/tests"]
+
